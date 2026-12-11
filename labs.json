@@ -2,12 +2,12 @@
   {
     "id": "vlan",
     "title": "Vlan",
-    "summary": "Cisco Packet Tracer / GNS3 Ağ Laboratuvarı Uygulaması.",
+    "summary": "sadssadaksddas",
     "tags": [
       "Networking",
       "Lab"
     ],
-    "md": null,
+    "md": "labs/vlan.md",
     "img": null,
     "pkt": "labs/vlan.pkt"
   },
