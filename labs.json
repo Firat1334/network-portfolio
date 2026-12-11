@@ -1,0 +1,14 @@
+[
+  {
+    "id": "Router-on-a-stick",
+    "title": "Router On A Stick",
+    "summary": "Cisco Packet Tracer / GNS3 Ağ Laboratuvarı Uygulaması.",
+    "tags": [
+      "Networking",
+      "Lab"
+    ],
+    "md": "labs/Router-on-a-stick.md",
+    "img": null,
+    "pkt": null
+  }
+]
