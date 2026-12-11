@@ -1,5 +1,17 @@
 [
   {
+    "id": "Router-on-stick",
+    "title": "Router On Stick",
+    "summary": "Cisco Packet Tracer / GNS3 Ağ Laboratuvarı Uygulaması.",
+    "tags": [
+      "Networking",
+      "Lab"
+    ],
+    "md": null,
+    "img": null,
+    "pkt": "labs/Router-on-stick.pkt"
+  },
+  {
     "id": "Router-on-a-stick",
     "title": "VLAN ve Inter-VLAN Routing Uygulaması",
     "summary": "Farklı departmanların VLAN'lar ile izole edilmesi ve Router-on-a-Stick yöntemiyle birbirleriyle haberleştirilmesi.",
