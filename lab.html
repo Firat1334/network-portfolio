@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Detayı</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased">
+  <div class="max-w-4xl mx-auto px-6 py-10">
+    <a href="index.html" class="text-sm text-emerald-400 hover:underline">&larr; Tüm Lablara Dön</a>
+    
+    <div id="lab-content" class="mt-6 bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8">
+      <p class="text-slate-400">Yükleniyor...</p>
+    </div>
+  </div>
+
+  <script>
+    async function loadDetail() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get('id');
+      const container = document.getElementById('lab-content');
+
+      const res = await fetch('labs.json?t=' + Date.now());
+      const labs = await res.json();
+      const lab = labs.find(l => l.id === id);
+
+      if (!lab) {
+        container.innerHTML = '<p class="text-red-400">Lab bulunamadı.</p>';
+        return;
+      }
+
+      document.title = lab.title;
+      let mdHtml = '<p class="text-slate-400">Bu lab için ek Markdown açıklaması eklenmemiş.</p>';
+      if (lab.md) {
+        const mdRes = await fetch(lab.md + '?t=' + Date.now());
+        const mdText = await mdRes.text();
+        mdHtml = marked.parse(mdText);
+      }
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6 mb-6">
+          <div>
+            <h1 class="text-2xl md:text-3xl font-bold text-white">${lab.title}</h1>
+            <div class="flex gap-2 mt-3">
+              ${lab.tags.map(t => `<span class="text-xs font-mono bg-slate-800 text-emerald-400 px-2.5 py-1 rounded">${t}</span>`).join('')}
+            </div>
+          </div>
+          ${lab.pkt ? `<a href="${lab.pkt}" download class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold rounded-lg">Topoloji Dosyasını İndir</a>` : ''}
+        </div>
+        ${lab.img ? `<img src="${lab.img}" class="w-full rounded-xl border border-slate-800 mb-8">` : ''}
+        <article class="prose prose-invert max-w-none space-y-4 text-slate-300 leading-relaxed">
+          ${mdHtml}
+        </article>
+      `;
+    }
+    loadDetail();
+  </script>
+</body>
+</html>
