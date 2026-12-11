@@ -1,17 +1,5 @@
 [
   {
-    "id": "vlan",
-    "title": "Vlan",
-    "summary": "sadssadaksddas",
-    "tags": [
-      "Networking",
-      "Lab"
-    ],
-    "md": "labs/vlan.md",
-    "img": null,
-    "pkt": "labs/vlan.pkt"
-  },
-  {
     "id": "Router-on-stick",
     "title": "Router On Stick",
     "summary": "Cisco Packet Tracer / GNS3 Ağ Laboratuvarı Uygulaması.",
