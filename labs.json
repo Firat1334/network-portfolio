@@ -36,5 +36,17 @@
     "md": "labs/Router-on-a-stick.md",
     "img": null,
     "pkt": null
+  },
+  {
+    "id": "01-vlan-routing",
+    "title": "Vlan Routing",
+    "summary": "***SELAM KNK NABER NASILSIN MORUK",
+    "tags": [
+      "Networking",
+      "Lab"
+    ],
+    "md": "labs/01-vlan-routing.md",
+    "img": null,
+    "pkt": null
   }
 ]
