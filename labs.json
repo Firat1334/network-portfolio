@@ -10,7 +10,7 @@
       "Packet Tracer"
     ],
     "md": "labs/Router-on-a-stick.md",
-    "img": null,
+    "img": "labs/Router-on-a-stick.png",
     "pkt": "labs/Router-on-a-stick.pkt"
   }
 ]
