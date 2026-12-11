@@ -3,16 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lab Detayı</title>
+  <title>Lab Detayı | Fırat Güneri</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237dd3fc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='5' r='3'/><circle cx='5' cy='19' r='3'/><circle cx='19' cy='19' r='3'/><path d='M12 8v4m0 0-5.5 4.5M12 12l5.5 4.5'/></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #070a10;
+      background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 55%);
+      color: #cbd5e1;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-title { font-family: 'Cinzel', serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    article pre {
+      background: #04060a;
+      border: 1px solid rgba(125, 211, 252, 0.2);
+      padding: 1rem;
+      border-radius: 0.75rem;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #bae6fd;
+    }
+    article h2, article h3 {
+      color: #f8fafc;
+      font-weight: 700;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    article ul { list-style-type: disc; padding-left: 1.5rem; }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-200 font-sans antialiased">
+<body class="antialiased">
   <div class="max-w-4xl mx-auto px-6 py-10">
-    <a href="index.html" class="text-sm text-emerald-400 hover:underline">&larr; Tüm Lablara Dön</a>
+    <a href="index.html" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-sky-300 hover:text-sky-200">
+      &larr; Ana Sayfaya ve Tüm Lablara Dön
+    </a>
     
-    <div id="lab-content" class="mt-6 bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8">
-      <p class="text-slate-400">Yükleniyor...</p>
+    <div id="lab-content" class="mt-6 bg-[#0b101b] border border-slate-800 rounded-2xl p-6 md:p-10 shadow-2xl">
+      <p class="text-slate-400 font-mono text-sm">Topoloji verileri yükleniyor...</p>
     </div>
   </div>
 
@@ -22,38 +53,42 @@
       const id = params.get('id');
       const container = document.getElementById('lab-content');
 
-      const res = await fetch('labs.json?t=' + Date.now());
-      const labs = await res.json();
-      const lab = labs.find(l => l.id === id);
+      try {
+        const res = await fetch('labs.json?t=' + Date.now());
+        const labs = await res.json();
+        const lab = labs.find(l => l.id === id);
 
-      if (!lab) {
-        container.innerHTML = '<p class="text-red-400">Lab bulunamadı.</p>';
-        return;
-      }
+        if (!lab) {
+          container.innerHTML = '<p class="text-rose-400 font-mono">Lab kaydı bulunamadı.</p>';
+          return;
+        }
 
-      document.title = lab.title;
-      let mdHtml = '<p class="text-slate-400">Bu lab için ek Markdown açıklaması eklenmemiş.</p>';
-      if (lab.md) {
-        const mdRes = await fetch(lab.md + '?t=' + Date.now());
-        const mdText = await mdRes.text();
-        mdHtml = marked.parse(mdText);
-      }
+        document.title = `${lab.title} | Fırat Güneri`;
+        let mdHtml = '<p class="text-slate-400 text-sm">Bu lab için ek Markdown açıklaması yüklenmemiş.</p>';
+        if (lab.md) {
+          const mdRes = await fetch(lab.md + '?t=' + Date.now());
+          const mdText = await mdRes.text();
+          mdHtml = marked.parse(mdText);
+        }
 
-      container.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6 mb-6">
-          <div>
-            <h1 class="text-2xl md:text-3xl font-bold text-white">${lab.title}</h1>
-            <div class="flex gap-2 mt-3">
-              ${lab.tags.map(t => `<span class="text-xs font-mono bg-slate-800 text-emerald-400 px-2.5 py-1 rounded">${t}</span>`).join('')}
+        container.innerHTML = `
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-6 mb-8">
+            <div>
+              <h1 class="font-title text-2xl md:text-3xl font-bold text-white">${lab.title}</h1>
+              <div class="flex flex-wrap gap-2 mt-3">
+                ${lab.tags.map(t => `<span class="text-xs font-mono bg-sky-950/80 text-sky-300 border border-sky-400/20 px-2.5 py-1 rounded">${t}</span>`).join('')}
+              </div>
             </div>
+            ${lab.pkt ? `<a href="${lab.pkt}" download class="px-4 py-2.5 bg-sky-400/15 hover:bg-sky-400/25 text-sky-200 border border-sky-300/50 text-xs font-mono uppercase tracking-wider rounded-lg transition">Topoloji Dosyasını İndir (.pkt)</a>` : ''}
           </div>
-          ${lab.pkt ? `<a href="${lab.pkt}" download class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold rounded-lg">Topoloji Dosyasını İndir</a>` : ''}
-        </div>
-        ${lab.img ? `<img src="${lab.img}" class="w-full rounded-xl border border-slate-800 mb-8">` : ''}
-        <article class="prose prose-invert max-w-none space-y-4 text-slate-300 leading-relaxed">
-          ${mdHtml}
-        </article>
-      `;
+          ${lab.img ? `<img src="${lab.img}" class="w-full rounded-xl border border-slate-800 mb-8 bg-[#05070c]">` : ''}
+          <article class="space-y-4 text-slate-300 text-sm md:text-base leading-relaxed">
+            ${mdHtml}
+          </article>
+        `;
+      } catch (e) {
+        container.innerHTML = '<p class="text-rose-400 font-mono">Veri okunurken hata oluştu.</p>';
+      }
     }
     loadDetail();
   </script>
