@@ -1,13 +1,11 @@
 [
   {
     "id": "Router-on-a-stick",
-    "title": "VLAN ve Inter-VLAN Routing Uygulaması",
-    "summary": "Farklı departmanların VLAN'lar ile izole edilmesi ve Router-on-a-Stick yöntemiyle birbirleriyle haberleştirilmesi.",
+    "title": "Router-on-a-Stick ile Inter-VLAN Routing Uygulaması",
+    "summary": "Bu laboratuvar çalışmasında, farklı VLAN'lara (Sanal Yerel Alan Ağları) ayrılmış cihazların **Router-on-a-Stick** yöntemi kullanılarak birbirleriyle ve yönetim ağıyla haberleşmesi sağlanmıştır.",
     "tags": [
-      "VLAN",
-      "802.1Q",
-      "Router-on-a-Stick",
-      "Packet Tracer"
+      "Networking",
+      "Lab"
     ],
     "md": "labs/Router-on-a-stick.md",
     "img": "labs/Router-on-a-stick.png",
