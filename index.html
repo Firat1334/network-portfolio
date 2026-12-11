@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammed Fırat Güneri | Network Engineer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased">
+
+  <!-- Üst Bilgi / CV Alanı -->
+  <header class="border-b border-slate-800 bg-slate-900/60">
+    <div class="max-w-5xl mx-auto px-6 py-12">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-3 py-1 rounded-full">
+            Network Engineering &amp; Infrastructure
+          </span>
+          <h1 class="text-3xl md:text-4xl font-bold text-white mt-4">Muhammed Fırat Güneri</h1>
+          <p class="text-slate-400 mt-2 max-w-2xl leading-relaxed">
+            Bilgisayar Mühendisliği öğrencisi. Kurumsal LAN/WAN mimarileri, dinamik yönlendirme protokolleri (OSPF, BGP), VLAN/STP topolojileri, Linux ağ yönetimi ve ağ otomasyonu üzerine uygulamalı laboratuvar çalışmaları.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="https://github.com" target="_blank" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium rounded-lg border border-slate-700 transition">
+            GitHub
+          </a>
+          <a href="https://linkedin.com" target="_blank" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium rounded-lg transition">
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <!-- Teknik Yetkinlikler & Sertifika Özeti -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 pt-8 border-t border-slate-800/80 text-sm">
+        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+          <h3 class="text-emerald-400 font-semibold mb-2">Routing &amp; Switching</h3>
+          <p class="text-slate-400">VLAN, Trunking (802.1Q), Inter-VLAN, STP/RSTP, EtherChannel, Static Routing, OSPF, NAT/PAT, ACL, IPv6</p>
+        </div>
+        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+          <h3 class="text-emerald-400 font-semibold mb-2">Araçlar &amp; Otomasyon</h3>
+          <p class="text-slate-400">Cisco Packet Tracer, GNS3, Linux (Ubuntu), Wireshark, Python (Netmiko), Git</p>
+        </div>
+        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
+          <h3 class="text-emerald-400 font-semibold mb-2">Sertifikasyon &amp; Deneyim</h3>
+          <p class="text-slate-400">CCNA 200-301 Hazırlık • HCIA-Datacom • Halkbank BT Operasyon Stajı</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Otomatik Lab Vitrini -->
+  <main class="max-w-5xl mx-auto px-6 py-12">
+    <div class="flex items-center justify-between mb-8">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Network Laboratuvarları</h2>
+        <p class="text-slate-400 text-sm mt-1">Repoya eklenen tüm topoloji ve konfigürasyon çalışmaları otomatik listelenir.</p>
+      </div>
+      <span id="lab-count" class="text-xs font-mono bg-slate-800 text-slate-300 px-3 py-1 rounded-md">Yükleniyor...</span>
+    </div>
+
+    <div id="labs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Kartlar JavaScript ile otomatik dolacak -->
+    </div>
+  </main>
+
+  <script>
+    async function loadLabs() {
+      const grid = document.getElementById('labs-grid');
+      const countBadge = document.getElementById('lab-count');
+      try {
+        const res = await fetch('labs.json?t=' + Date.now());
+        if (!res.ok) throw new Error('Henüz lab bulunamadı');
+        const labs = await res.json();
+        countBadge.textContent = `${labs.length} Lab`;
+
+        if (labs.length === 0) {
+          grid.innerHTML = `<p class="text-slate-500 col-span-2">Henüz lab eklenmedi. <code>labs/</code> klasörüne dosya yüklediğinde burada görünecek.</p>`;
+          return;
+        }
+
+        grid.innerHTML = labs.map(lab => `
+          <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden flex flex-col justify-between hover:border-emerald-500/50 transition">
+            <div>
+              ${lab.img ? `<img src="${lab.img}" alt="${lab.title}" class="w-full h-48 object-cover bg-slate-950 border-b border-slate-800">` : ''}
+              <div class="p-5">
+                <div class="flex flex-wrap gap-2 mb-3">
+                  ${lab.tags.map(t => `<span class="text-xs font-mono bg-slate-800 text-emerald-400 px-2 py-0.5 rounded">${t}</span>`).join('')}
+                </div>
+                <h3 class="text-lg font-bold text-white">${lab.title}</h3>
+                <p class="text-slate-400 text-sm mt-2 line-clamp-3">${lab.summary}</p>
+              </div>
+            </div>
+            <div class="px-5 py-3 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between gap-2">
+              <a href="lab.html?id=${encodeURIComponent(lab.id)}" class="text-sm font-medium text-emerald-400 hover:text-emerald-300">
+                Detay &amp; Notlar &rarr;
+              </a>
+              ${lab.pkt ? `<a href="${lab.pkt}" download class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-md border border-slate-700">Dosyayı İndir (.pkt)</a>` : ''}
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        countBadge.textContent = '0 Lab';
+        grid.innerHTML = `<p class="text-slate-400 col-span-2">İlk labını <code>labs/</code> klasörüne yüklediğinde sistem otomatik aktif olacak.</p>`;
+      }
+    }
+    loadLabs();
+  </script>
+</body>
+</html>
