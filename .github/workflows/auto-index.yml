@@ -1,1 +1,77 @@
 
+name: Auto Index Network Labs
+
+on:
+  push:
+    paths:
+      - 'labs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Generate labs.json
+        run: |
+          python3 - << 'EOF'
+          import os, json, re
+
+          labs_dir = "labs"
+          os.makedirs(labs_dir, exist_ok=True)
+          files = os.listdir(labs_dir)
+
+          prefixes = set()
+          for f in files:
+              if f.startswith("."): continue
+              base, ext = os.path.splitext(f)
+              if ext.lower() in [".pkt", ".gns3", ".png", ".jpg", ".jpeg", ".md"]:
+                  prefixes.add(base)
+
+          labs_list = []
+          for p in sorted(prefixes, reverse=True):
+              md_file = next((f for f in files if f == f"{p}.md"), None)
+              img_file = next((f for f in files if f.startswith(f"{p}.") and f.lower().endswith((".png", ".jpg", ".jpeg"))), None)
+              pkt_file = next((f for f in files if f.startswith(f"{p}.") and f.lower().endswith((".pkt", ".gns3"))), None)
+
+              title = re.sub(r'^\d+[-_]', '', p).replace('-', ' ').replace('_', ' ').title()
+              summary = "Cisco Packet Tracer / GNS3 Ağ Laboratuvarı Uygulaması."
+              tags = ["Networking", "Lab"]
+
+              if md_file:
+                  with open(os.path.join(labs_dir, md_file), "r", encoding="utf-8") as fp:
+                      lines = [l.strip() for l in fp.readlines() if l.strip()]
+                      for line in lines:
+                          if line.startswith("# "):
+                              title = line.replace("# ", "").strip()
+                          elif line.lower().startswith("tags:"):
+                              tags = [t.strip() for t in line.split(":", 1)[1].split(",") if t.strip()]
+                          elif not line.startswith("#") and summary == "Cisco Packet Tracer / GNS3 Ağ Laboratuvarı Uygulaması.":
+                              summary = line
+
+              labs_list.append({
+                  "id": p,
+                  "title": title,
+                  "summary": summary,
+                  "tags": tags,
+                  "md": f"labs/{md_file}" if md_file else None,
+                  "img": f"labs/{img_file}" if img_file else None,
+                  "pkt": f"labs/{pkt_file}" if pkt_file else None
+              })
+
+          with open("labs.json", "w", encoding="utf-8") as out:
+              json.dump(labs_list, out, ensure_ascii=False, indent=2)
+          EOF
+
+      - name: Commit labs.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add labs.json
+          git commit -m "Auto-update labs.json" || exit 0
+          git push
