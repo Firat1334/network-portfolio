@@ -1,68 +1,174 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammed Fırat Güneri | Network Engineer Portfolio</title>
+  <title>Muhammed Fırat Güneri | Network &amp; Telecom Engineer</title>
+  <!-- Tarayıcı Sekmesi İkonu (Soul Cyan Network Node) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237dd3fc' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='5' r='3'/><circle cx='5' cy='19' r='3'/><circle cx='19' cy='19' r='3'/><path d='M12 8v4m0 0-5.5 4.5M12 12l5.5 4.5'/></svg>">
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #070a10;
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 85% 30%, rgba(125, 211, 252, 0.04) 0%, transparent 45%);
+      color: #cbd5e1;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-title { font-family: 'Cinzel', serif; }
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .soul-card {
+      background: linear-gradient(180deg, rgba(15, 23, 38, 0.85) 0%, rgba(10, 14, 23, 0.95) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+      transition: all 0.3s ease;
+    }
+    .soul-card:hover {
+      border-color: rgba(125, 211, 252, 0.45);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.12);
+    }
+    .soul-glow {
+      box-shadow: 0 0 20px rgba(125, 211, 252, 0.2);
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-200 font-sans antialiased">
+<body class="antialiased selection:bg-sky-400/20 selection:text-sky-200">
 
-  <!-- Üst Bilgi / CV Alanı -->
-  <header class="border-b border-slate-800 bg-slate-900/60">
-    <div class="max-w-5xl mx-auto px-6 py-12">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div>
-          <span class="text-xs font-mono uppercase tracking-widest text-emerald-400 bg-emerald-950/80 border border-emerald-800 px-3 py-1 rounded-full">
-            Network Engineering &amp; Infrastructure
-          </span>
-          <h1 class="text-3xl md:text-4xl font-bold text-white mt-4">Muhammed Fırat Güneri</h1>
-          <p class="text-slate-400 mt-2 max-w-2xl leading-relaxed">
-            Bilgisayar Mühendisliği öğrencisi. Kurumsal LAN/WAN mimarileri, dinamik yönlendirme protokolleri (OSPF, BGP), VLAN/STP topolojileri, Linux ağ yönetimi ve ağ otomasyonu üzerine uygulamalı laboratuvar çalışmaları.
-          </p>
+  <!-- Sabit Üst Bar (Navbar + İkon) -->
+  <nav class="sticky top-0 z-50 border-b border-slate-800/80 bg-[#070a10]/90 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <!-- Üst Bar Özel Network İkonu -->
+        <div class="w-9 h-9 rounded-lg bg-sky-950/70 border border-sky-400/30 flex items-center justify-center text-sky-300 group-hover:border-sky-300 group-hover:shadow-[0_0_15px_rgba(125,211,252,0.3)] transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 19 6.5 19 17.5 12 22 5 17.5 5 6.5 12 2"/>
+            <circle cx="12" cy="12" r="2.5"/>
+            <line x1="12" y1="2" x2="12" y2="9.5"/>
+            <line x1="19" y1="17.5" x2="14.2" y2="13.5"/>
+            <line x1="5" y1="17.5" x2="9.8" y2="13.5"/>
+          </svg>
         </div>
-        <div class="flex flex-wrap gap-3">
-          <a href="https://github.com" target="_blank" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium rounded-lg border border-slate-700 transition">
-            GitHub
+        <div class="flex flex-col">
+          <span class="font-title text-sm md:text-base font-bold tracking-wider text-slate-100">FIRAT GÜNERİ</span>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-sky-400/80">Network Archive</span>
+        </div>
+      </a>
+
+      <div class="hidden sm:flex items-center gap-6 text-xs font-mono uppercase tracking-wider text-slate-400">
+        <a href="#profil" class="hover:text-sky-300 transition">Profil</a>
+        <a href="#deneyim" class="hover:text-sky-300 transition">Deneyim</a>
+        <a href="#yetkinlikler" class="hover:text-sky-300 transition">Beceriler</a>
+        <a href="#lablar" class="text-sky-300 hover:text-sky-200 transition">Lablar</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero / İlk Açılış Ekranı (CV Bilgileri) -->
+  <header id="profil" class="relative border-b border-slate-800/70">
+    <div class="max-w-5xl mx-auto px-6 py-14 md:py-16">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/60 border border-sky-400/25 text-sky-300 text-xs font-mono mb-5">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-300 animate-pulse"></span>
+            Bilgisayar Mühendisliği 4. Sınıf • Ağ &amp; Haberleşme Sistemleri
+          </div>
+          
+          <h1 class="font-title text-3xl md:text-5xl font-bold text-white tracking-wide leading-tight">
+            Muhammed Fırat Güneri
+          </h1>
+          
+          <p class="text-slate-300/90 mt-4 leading-relaxed text-sm md:text-base">
+            Bilgisayar ağları, telekomünikasyon altyapıları, şebeke operasyonları ve 5G/mobil haberleşme alanlarında uzmanlaşan mühendis adayı. Halkbank BT Operasyon stajımda kurumsal LAN/WAN altyapıları ve ITIL süreçlerinde deneyim kazandım; Cisco CLI ve Packet Tracer ortamında çok lokasyonlu ağ mimarileri tasarlıyorum.
+          </p>
+
+          <!-- İletişim ve Rozet Satırı -->
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-5 text-xs font-mono text-slate-400">
+            <span>📍 İstanbul / Şanlıurfa</span>
+            <span>✉️ firatguneri13@gmail.com</span>
+            <span class="text-sky-300">🏅 CCNA: Introduction to Networks (Credly)</span>
+          </div>
+        </div>
+
+        <!-- Sağ Aksiyon Butonları (CV İndirme Dahil) -->
+        <div class="flex flex-row md:flex-col gap-3 shrink-0">
+          <a href="Muhammed_Firat_Guneri_CV.pdf" download class="soul-glow px-5 py-2.5 bg-sky-400/15 hover:bg-sky-400/25 text-sky-200 border border-sky-300/50 rounded-lg text-sm font-medium flex items-center justify-center gap-2 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            CV İndir (PDF)
           </a>
-          <a href="https://linkedin.com" target="_blank" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium rounded-lg transition">
-            LinkedIn
+          <a href="https://linkedin.com/in/fırat-güneri-a017b1293" target="_blank" class="px-5 py-2.5 bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 rounded-lg text-sm font-medium text-center transition">
+            LinkedIn Profili
+          </a>
+          <a href="https://github.com" target="_blank" class="px-5 py-2.5 bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 rounded-lg text-sm font-medium text-center transition">
+            GitHub
           </a>
         </div>
       </div>
 
-      <!-- Teknik Yetkinlikler & Sertifika Özeti -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 pt-8 border-t border-slate-800/80 text-sm">
-        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
-          <h3 class="text-emerald-400 font-semibold mb-2">Routing &amp; Switching</h3>
-          <p class="text-slate-400">VLAN, Trunking (802.1Q), Inter-VLAN, STP/RSTP, EtherChannel, Static Routing, OSPF, NAT/PAT, ACL, IPv6</p>
+      <!-- Deneyim & Liderlik Özeti -->
+      <div id="deneyim" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-10">
+        <div class="soul-card p-5 rounded-xl">
+          <div class="flex items-center justify-between text-xs font-mono text-sky-300/90 mb-1">
+            <span>DENEYİM • STAJYER</span>
+            <span>Tem 2025 - Ağu 2025</span>
+          </div>
+          <h3 class="text-white font-semibold">Halkbank A.Ş. — BT Operasyon Daire Başkanlığı</h3>
+          <p class="text-slate-400 text-xs mt-2 leading-relaxed">
+            Şube, ATM ve genel müdürlük lokasyonları arası LAN/WAN topolojileri, switch/router ve VLAN yapılandırmaları, veri hatları izleme, IBM Mainframe dokümantasyonu ve ITIL olay/sorun yönetimi.
+          </p>
         </div>
-        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
-          <h3 class="text-emerald-400 font-semibold mb-2">Araçlar &amp; Otomasyon</h3>
-          <p class="text-slate-400">Cisco Packet Tracer, GNS3, Linux (Ubuntu), Wireshark, Python (Netmiko), Git</p>
+
+        <div class="soul-card p-5 rounded-xl">
+          <div class="flex items-center justify-between text-xs font-mono text-sky-300/90 mb-1">
+            <span>LİDERLİK &amp; EĞİTİM</span>
+            <span>Eki 2026 - Devam</span>
+          </div>
+          <h3 class="text-white font-semibold">Huawei Student Developer (HSD) — Teknik Komite Başkanı</h3>
+          <p class="text-slate-400 text-xs mt-2 leading-relaxed">
+            Harran Üniversitesi Bilgisayar Mühendisliği (4. Sınıf). HSD Şanlıurfa teknik ekip koordinasyonu, TEKNOFEST proje hazırlıkları. Devam eden eğitimler: CCNA-2 (SRWE) &amp; Huawei HCIA-Datacom.
+          </p>
         </div>
-        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800">
-          <h3 class="text-emerald-400 font-semibold mb-2">Sertifikasyon &amp; Deneyim</h3>
-          <p class="text-slate-400">CCNA 200-301 Hazırlık • HCIA-Datacom • Halkbank BT Operasyon Stajı</p>
+      </div>
+
+      <!-- Teknik Beceriler -->
+      <div id="yetkinlikler" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4 text-xs">
+        <div class="soul-card p-4 rounded-xl">
+          <h4 class="text-sky-300 font-mono uppercase tracking-wider mb-2">Ağ Protokolleri</h4>
+          <p class="text-slate-400 leading-relaxed">OSPF, Static/Dynamic Routing, VLAN, 802.1Q, Inter-VLAN, STP, EtherChannel, VLSM, NAT/PAT, DHCP, DNS, IPv4/IPv6</p>
+        </div>
+        <div class="soul-card p-4 rounded-xl">
+          <h4 class="text-sky-300 font-mono uppercase tracking-wider mb-2">Yönetim &amp; Güvenlik</h4>
+          <p class="text-slate-400 leading-relaxed">Cisco CLI, Packet Tracer, Routing Table Analizi, ACL, Port Security, DHCP Snooping, SSH, Wireshark, ITIL</p>
+        </div>
+        <div class="soul-card p-4 rounded-xl">
+          <h4 class="text-sky-300 font-mono uppercase tracking-wider mb-2">Sistem &amp; Yazılım</h4>
+          <p class="text-slate-400 leading-relaxed">Linux, Windows, IBM Mainframe, PowerShell, Python, C/C++, Java, Dart/Flutter, MAVLink</p>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Otomatik Lab Vitrini -->
-  <main class="max-w-5xl mx-auto px-6 py-12">
-    <div class="flex items-center justify-between mb-8">
+  <!-- Otomatik Network Labları Vitrini -->
+  <main id="lablar" class="max-w-5xl mx-auto px-6 py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
       <div>
-        <h2 class="text-2xl font-bold text-white">Network Laboratuvarları</h2>
-        <p class="text-slate-400 text-sm mt-1">Repoya eklenen tüm topoloji ve konfigürasyon çalışmaları otomatik listelenir.</p>
+        <span class="text-xs font-mono uppercase tracking-widest text-sky-400">Hallownest Packet Archive</span>
+        <h2 class="font-title text-2xl md:text-3xl font-bold text-white mt-1">Ağ Laboratuvarları &amp; Topolojiler</h2>
       </div>
-      <span id="lab-count" class="text-xs font-mono bg-slate-800 text-slate-300 px-3 py-1 rounded-md">Yükleniyor...</span>
+      <span id="lab-count" class="text-xs font-mono bg-sky-950/70 text-sky-300 border border-sky-400/25 px-3 py-1.5 rounded-md self-start sm:self-auto">
+        Taranıyor...
+      </span>
     </div>
 
     <div id="labs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Kartlar JavaScript ile otomatik dolacak -->
+      <!-- Kartlar labs.json dosyasından otomatik yüklenir -->
     </div>
   </main>
+
+  <footer class="border-t border-slate-800/70 py-8 text-center text-xs font-mono text-slate-500">
+    Muhammed Fırat Güneri • GitHub Actions ile Otomatik Güncellenen Ağ Portfolyosu
+  </footer>
 
   <script>
     async function loadLabs() {
@@ -70,38 +176,41 @@
       const countBadge = document.getElementById('lab-count');
       try {
         const res = await fetch('labs.json?t=' + Date.now());
-        if (!res.ok) throw new Error('Henüz lab bulunamadı');
+        if (!res.ok) throw new Error('Henüz labs.json oluşmadı');
         const labs = await res.json();
-        countBadge.textContent = `${labs.length} Lab`;
+        countBadge.textContent = `${labs.length} Kayıtlı Topoloji`;
 
         if (labs.length === 0) {
-          grid.innerHTML = `<p class="text-slate-500 col-span-2">Henüz lab eklenmedi. <code>labs/</code> klasörüne dosya yüklediğinde burada görünecek.</p>`;
+          grid.innerHTML = `<div class="soul-card p-6 rounded-xl col-span-2 text-slate-400 text-sm">Henüz lab eklenmedi. GitHub reposundaki <code class="text-sky-300">labs/</code> klasörüne dosya yüklediğinde burada otomatik görünecek.</div>`;
           return;
         }
 
         grid.innerHTML = labs.map(lab => `
-          <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-hidden flex flex-col justify-between hover:border-emerald-500/50 transition">
+          <div class="soul-card rounded-xl overflow-hidden flex flex-col justify-between group">
             <div>
-              ${lab.img ? `<img src="${lab.img}" alt="${lab.title}" class="w-full h-48 object-cover bg-slate-950 border-b border-slate-800">` : ''}
-              <div class="p-5">
+              ${lab.img ? `
+                <div class="overflow-hidden border-b border-slate-800 bg-[#05070c]">
+                  <img src="${lab.img}" alt="${lab.title}" class="w-full h-48 object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition duration-300">
+                </div>` : ''}
+              <div class="p-6">
                 <div class="flex flex-wrap gap-2 mb-3">
-                  ${lab.tags.map(t => `<span class="text-xs font-mono bg-slate-800 text-emerald-400 px-2 py-0.5 rounded">${t}</span>`).join('')}
+                  ${lab.tags.map(t => `<span class="text-[11px] font-mono bg-sky-950/80 text-sky-300 border border-sky-400/20 px-2 py-0.5 rounded">${t}</span>`).join('')}
                 </div>
-                <h3 class="text-lg font-bold text-white">${lab.title}</h3>
-                <p class="text-slate-400 text-sm mt-2 line-clamp-3">${lab.summary}</p>
+                <h3 class="text-lg font-bold text-white group-hover:text-sky-200 transition">${lab.title}</h3>
+                <p class="text-slate-400 text-sm mt-2 line-clamp-3 leading-relaxed">${lab.summary}</p>
               </div>
             </div>
-            <div class="px-5 py-3 bg-slate-950/60 border-t border-slate-800 flex items-center justify-between gap-2">
-              <a href="lab.html?id=${encodeURIComponent(lab.id)}" class="text-sm font-medium text-emerald-400 hover:text-emerald-300">
-                Detay &amp; Notlar &rarr;
+            <div class="px-6 py-3.5 bg-[#060910] border-t border-slate-800/80 flex items-center justify-between gap-2">
+              <a href="lab.html?id=${encodeURIComponent(lab.id)}" class="text-xs font-mono uppercase tracking-wider text-sky-300 hover:text-sky-200 flex items-center gap-1">
+                Topolojiyi İncele <span>&rarr;</span>
               </a>
-              ${lab.pkt ? `<a href="${lab.pkt}" download class="text-xs bg-slate-800 hover:bg-slate-700 text-white px-3 py-1.5 rounded-md border border-slate-700">Dosyayı İndir (.pkt)</a>` : ''}
+              ${lab.pkt ? `<a href="${lab.pkt}" download class="text-xs font-mono bg-slate-900 hover:bg-sky-950 text-slate-200 hover:text-sky-200 px-3 py-1.5 rounded border border-slate-700 hover:border-sky-400/40 transition">.pkt İndir</a>` : ''}
             </div>
           </div>
         `).join('');
       } catch (e) {
-        countBadge.textContent = '0 Lab';
-        grid.innerHTML = `<p class="text-slate-400 col-span-2">İlk labını <code>labs/</code> klasörüne yüklediğinde sistem otomatik aktif olacak.</p>`;
+        countBadge.textContent = '0 Kayıtlı Topoloji';
+        grid.innerHTML = `<div class="soul-card p-6 rounded-xl col-span-2 text-slate-400 text-sm">İlk labını <code class="text-sky-300">labs/</code> klasörüne yüklediğinde ve Actions botu çalıştığında kartlar burada belirecek.</div>`;
       }
     }
     loadLabs();
